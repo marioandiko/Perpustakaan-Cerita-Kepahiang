@@ -16,13 +16,15 @@ def index():
 
     return render_template('index.html', buku_list=buku_tersaring, keyword=request.args.get('search', ''))
 
-@app.route('/baca/<int:book_id>')
-def baca(book_id):
-    from books import DATA_BUKU
-    buku = DATA_BUKU.get(book_id)
-    if not buku:
-        return "Cerita tidak ditemukan", 404
-    return render_template('baca.html', buku=buku)
+@app.route('/buku/<buku_id>')
+def baca_buku(buku_id):
+    # Mengubah buku_id menjadi string murni & integer sebagai cadangan pencarian
+    buku = DATA_BUKU.get(str(buku_id)) or DATA_BUKU.get(int(buku_id) if str(buku_id).isdigit() else buku_id)
+    
+    if buku:
+        return render_template('baca.html', buku=buku)
+    else:
+        return abort(404, description="Buku tidak ditemukan")
     
 # Halaman Game Edukasi Literasi
 @app.route('/game')
