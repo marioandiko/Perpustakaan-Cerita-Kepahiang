@@ -16,14 +16,14 @@ def index():
 
     return render_template('index.html', buku_list=buku_tersaring, keyword=request.args.get('search', ''))
 
-@app.route('/buku/<int:buku_id>')
-def baca_buku(buku_id):
-    buku = DATA_BUKU.get(buku_id)
-    if buku:
-        return render_template('baca.html', buku=buku)
-    else:
-        return abort(404, description="Buku tidak ditemukan")
-
+@app.route('/baca/<int:book_id>')
+def baca(book_id):
+    from books import DATA_BUKU
+    buku = DATA_BUKU.get(book_id)
+    if not buku:
+        return "Cerita tidak ditemukan", 404
+    return render_template('baca.html', buku=buku)
+    
 # Halaman Game Edukasi Literasi
 @app.route('/game')
 def game():
