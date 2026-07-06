@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Digital Kabupaten Kepahiang</title>
+    <style>
+        :root {
+            --primary-color: #0B3C5D; /* Biru Navy khas Perpusnas */
+            --secondary-color: #328CC1;
+            --accent-color: #D9B310; /* Emas Aksen */
+            --bg-light: #F5F7FA;
+            --text-dark: #1D2731;
+        }
+
+        body {
+            font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        /* Topbar / Navigasi */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-weight: bold;
+            font-size: 1.3em;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+        .nav-links a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        /* Hero Section (Spanduk Utama Perpusnas Style) */
+        .hero {
+            background: linear-gradient(135deg, #0B3C5D 0%, #1D2731 100%);
+            color: white;
+            padding: 60px 5% 80px 5%;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        /* Kotak Pencarian */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-radius: 30px;
+            overflow: hidden;
+        }
+        .search-container input {
+            flex: 1;
+            padding: 15px 25px;
+            border: none;
+            font-size: 1em;
+            outline: none;
+        }
+        .search-container button {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            border: none;
+            padding: 0 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-container button:hover {
+            background-color: #c4a10e;
+        }
+
+        /* Statistik / Layanan Komponen */
+        .stats-bar {
+            max-width: 900px;
+            margin: -40px auto 40px auto;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .stat-item h3 {
+            margin: 0;
+            color: var(--secondary-color);
+            font-size: 1.8em;
+        }
+        .stat-item p {
+            margin: 5px 0 0 0;
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        /* Konten Utama */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px 20px;
+        }
+        .section-title {
+            font-size: 1.5em;
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* Grid Koleksi Buku */
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .book-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Simulasi Cover Buku */
+        .book-cover {
+            height: 260px;
+            background: linear-gradient(45deg, #0B3C5D, #1D2731);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.95em;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0; width: 10px;
+            background: rgba(255,255,255,0.15);
+        }
+        
+        .book-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .book-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Menegaskan munculnya tanda titik-titik (...) */
+    word-break: break-word;   /* Memastikan kata yang panjang tidak merusak baris */
+        }
+        .book-author {
+            font-size: 0.8em;
+            color: #777;
+            margin: 0 0 10px 0;
+        }
+        .read-btn {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 2px solid var(--secondary-color);
+            padding: 8px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .read-btn:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigasi Atas -->
+<nav>
+    <a href="/" class="logo">📖 Cerpen Kisah Kepahiang</a>
+    <div class="nav-links">
+        <a href="/">📚 Beranda Cerpen</a>
+        <a href="/game" style="background-color: var(--accent-color); color: var(--text-dark); padding: 8px 15px; border-radius: 20px; font-weight: bold;">🎮 Kuis Wawasan Cerita</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Kumpulan Cerita Pendek Bumi Kepahiang</h1>
+    <p>Jelajahi petualangan sastra, romansa budaya, dan misteri sejarah di kaki Bukit Kaba</p>
+    
+    <form action="/" method="GET" class="search-container">
+        <input type="text" name="search" placeholder="Cari judul cerpen atau penulis di sini..." value="{{ keyword }}">
+        <button type="submit">Cari Cerpen</button>
+    </form>
+</div>
+
+<!-- Statistik Instansi -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <h3>1,250+</h3>
+        <p>Anggota Aktif</p>
+    </div>
+    <div class="stat-item">
+        <h3>45+</h3>
+        <p>Total Koleksi</p>
+    </div>
+    <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Akses Online</p>
+    </div>
+</div>
+
+<!-- Daftar Koleksi Buku -->
+<div class="main-content">
+    <h2 class="section-title">Koleksi Buku Terpopuler</h2>
+    
+    {% if not buku_list %}
+        <p style="text-align: center; color: #777; margin-top: 40px;">Buku yang Anda cari tidak ditemukan.</p>
+    {% else %}
+        <div class="book-grid">
+            {% for id, detail in buku_list.items() %}
+            <div class="book-card">
+                <div class="book-cover">
+                    {{ detail.judul }}
+                </div>
+                <div class="book-info">
+                    <div>
+                        <h3 class="book-title" title="{{ detail.judul }}">{{ detail.judul }}</h3>
+                        <p class="book-author">Oleh: {{ detail.penulis }}</p>
+                    </div>
+                    <a href="/buku/{{ id }}" class="read-btn">Baca Online</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+<footer>
+    <p>&copy; 2026 Dinas Perpustakaan dan Kearsipan Kabupaten Kepahiang.<br>Dikembangkan terinspirasi dari standar layanan Perpustakaan Nasional RI.</p>
+</footer>
+
+</body>
+</html>
