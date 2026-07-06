@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Literasi: Cerdas Cermat Kepahiang</title>
+    <style>
+        :root {
+            --primary-color: #0B3C5D;
+            --secondary-color: #328CC1;
+            --bg-light: #F5F7FA;
+            --text-dark: #1D2731;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg-light); margin: 0; padding: 0; }
+        .navbar { background-color: var(--primary-color); padding: 15px; text-align: center; }
+        .navbar a { color: white; text-decoration: none; font-weight: bold; }
+        .game-box { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: var(--primary-color); }
+        .quiz-option { display: block; width: 100%; padding: 12px; margin: 10px 0; background: #eef4f8; border: 2px solid #328CC1; border-radius: 6px; font-size: 1em; cursor: pointer; text-align: left; font-weight: 500; transition: all 0.2s; }
+        .quiz-option:hover { background: #328CC1; color: white; }
+        .score-box { font-size: 1.2em; font-weight: bold; margin-bottom: 20px; color: #28a745; }
+        .btn-restart { padding: 10px 20px; background-color: var(--primary-color); color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; display: none; margin: 20px auto 0 auto; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">&larr; Kembali ke Perpustakaan</a>
+</div>
+
+<div class="game-box">
+    <h1>🎮 Cerdas Cermat Bumi Kepahiang</h1>
+    <p>Uji wawasan literasimu mengenai kekayaan Kabupaten Kepahiang di sini!</p>
+    <hr style="border: 1px solid #eee; margin: 20px 0;">
+    
+    <div id="game-container">
+        <div class="score-box">Skor Saat Ini: <span id="score">0</span></div>
+        <h3 id="question" style="margin-bottom: 25px; color: var(--text-dark);">Memuat Pertanyaan...</h3>
+        <div id="options-container"></div>
+    </div>
+    
+    <button class="btn-restart" id="restart-btn" onclick="startGame()">Main Lagi</button>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "Apa nama pohon rindang asli daerah yang menjadi asal-usul nama Kabupaten Kepahiang?",
+            options: ["Pohon Kahiang", "Pohon Beringin", "Pohon Sengon", "Pohon Mahoni"],
+            answer: 0
+        },
+        {
+            question: "Gunung terkenal di Kepahiang yang memiliki pesona delapan kawah suci adalah...",
+            options: ["Gunung Dempo", "Bukit Kaba", "Gunung Kerinci", "Bukit Daun"],
+            answer: 1
+        },
+        {
+            question: "Komoditas perkebunan utama yang menjadi julukan 'Mahkota Hitam' daerah Kepahiang adalah Kopi jenis...",
+            options: ["Arabika", "Liberika", "Robusta", "Excelsa"],
+            answer: 2
+        },
+        {
+            question: "Apa nama rumah adat asli suku Rejang di Kepahiang yang dibangun dengan arsitektur anti-gempa?",
+            options: ["Rumah Gadang", "Umeak Potong", "Rumah Limas", "Bubungan Lima"],
+            answer: 1
+        },
+        {
+            question: "Kawasan hutan lindung di Kepahiang yang menjadi benteng pertahanan mekarnya bunga raksasa Rafflesia Arnoldii bernama...",
+            options: ["Tebat Monok", "Kabawetan", "Sengkuang", "Taba Penanjung"],
+            answer: 0
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+
+    function startGame() {
+        currentQuestionIndex = 0;
+        score = 0;
+        document.getElementById("score").innerText = score;
+        document.getElementById("restart-btn").style.display = "none";
+        document.getElementById("game-container").style.display = "block";
+        showQuestion();
+    }
+
+    function showQuestion() {
+        const currentQuiz = quizData[currentQuestionIndex];
+        document.getElementById("question").innerText = `${currentQuestionIndex + 1}. ${currentQuiz.question}`;
+        
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+        
+        currentQuiz.options.forEach((option, index) => {
+            const button = document.createElement("button");
+            button.innerText = option;
+            button.classList.add("quiz-option");
+            button.onclick = () => checkAnswer(index);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function checkAnswer(selectedIndex) {
+        const currentQuiz = quizData[currentQuestionIndex];
+        if (selectedIndex === currentQuiz.answer) {
+            score += 20;
+            alert("🎉 Hebat! Jawabanmu Benar.");
+        } else {
+            alert(`❌ Sayang sekali, jawaban salah. Yang benar adalah: ${currentQuiz.options[currentQuiz.answer]}`);
+        }
+        
+        document.getElementById("score").innerText = score;
+        currentQuestionIndex++;
+        
+        if (currentQuestionIndex < quizData.length) {
+            showQuestion();
+        } else {
+            endGame();
+        }
+    }
+
+    function endGame() {
+        document.getElementById("game-container").style.display = "none";
+        const restartBtn = document.getElementById("restart-btn");
+        restartBtn.style.display = "block";
+        
+        let predikat = "Ayo Banyak Membaca Lagi!";
+        if (score === 100) predikat = "Luar Biasa! Kamu Duta Literasi Kepahiang Sejati!";
+        else if (score >= 60) predikat = "Bagus! Wawasanmu Cukup Luas.";
+
+        document.querySelector(".game-box h1").innerText = "🏁 Permainan Selesai!";
+        document.querySelector(".game-box p").innerHTML = `Skor Akhir Anda: <strong>${score} / 100</strong><br>${predikat}`;
+    }
+
+    // Jalankan game saat halaman selesai dimuat
+    window.onload = startGame;
+</script>
+
+</body>
+</html>
